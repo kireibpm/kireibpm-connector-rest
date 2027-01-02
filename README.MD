@@ -1,11 +1,7 @@
-# Rest Connector
+# KireiBPM REST Connector
 
-A multi-connector project for the Bonita BPM platform to execute REST requests from a process.
+A multi-connector project for KireiBPM to execute REST requests from a process.
 
-[![Actions Status](https://github.com/bonitasoft/bonita-connector-rest/workflows/Build/badge.svg)](https://github.com/bonitasoft/bonita-connector-rest/actions?query=workflow%3ABuild)
-[![Sonarcloud Status](https://sonarcloud.io/api/project_badges/measure?project=bonitasoft_bonita-connector-rest&metric=alert_status)](https://sonarcloud.io/dashboard?id=bonitasoft_bonita-connector-rest)
-[![GitHub release](https://img.shields.io/github/v/release/bonitasoft/bonita-connector-rest?color=blue&label=Release)](https://github.com/bonitasoft/bonita-connector-rest/releases)
-[![Maven Central](https://img.shields.io/maven-central/v/org.bonitasoft.connectors/bonita-connector-rest.svg?label=Maven%20Central&color=orange)](https://search.maven.org/search?q=g:%22org.bonitasoft.connectors%22%20AND%20a:%22bonita-connector-rest%22)
 [![License: GPL v2](https://img.shields.io/badge/License-GPL%20v2-yellow.svg)](https://www.gnu.org/licenses/old-licenses/gpl-2.0.en.html)
 
 ---
@@ -18,20 +14,25 @@ This project builds **9 distinct connector packages** from one unified codebase:
 
 | Connector | Definition ID | Purpose | Has Body |
 |-----------|--------------|---------|----------|
-| **GET** | `rest-get` | Retrieve resources | ❌ |
-| **POST** | `rest-post` | Create resources | ✅ |
-| **PUT** | `rest-put` | Update resources | ✅ |
-| **DELETE** | `rest-delete` | Delete resources | ❌ |
-| **PATCH** | `rest-patch` | Partial updates | ✅ |
-| **HEAD** | `rest-head` | Check resource existence | ❌ |
-| **File POST** | `rest-file-post` | Upload files via POST | ✅ |
-| **File PUT** | `rest-file-put` | Upload files via PUT | ✅ |
+| **GET** | `kireibpm-rest-get` | Retrieve resources | ❌ |
+| **POST** | `kireibpm-rest-post` | Create resources | ✅ |
+| **PUT** | `kireibpm-rest-put` | Update resources | ✅ |
+| **DELETE** | `kireibpm-rest-delete` | Delete resources | ❌ |
+| **PATCH** | `kireibpm-rest-patch` | Partial updates | ✅ |
+| **HEAD** | `kireibpm-rest-head` | Check resource existence | ❌ |
+| **File POST** | `kireibpm-rest-file-post` | Upload files via POST | ✅ |
+| **File PUT** | `kireibpm-rest-file-put` | Upload files via PUT | ✅ |
 
 ### OAuth2 Token Connector (1)
 
 | Connector | Definition ID | Purpose | Output |
 |-----------|--------------|---------|--------|
-| **OAuth2 Auth** | `oauth-auth` | Retrieve OAuth2 access tokens | `token` |
+| **OAuth2 Auth** | `kireibpm-oauth-auth` | Retrieve OAuth2 access tokens | `token` |
+
+Implementation IDs append `-impl` to the definition IDs. The Maven coordinate is
+`org.kireibpm.connectors:bonita-connector-rest`; definition versions are specified
+in the POM independently of the implementation version. Imported Bonita projects
+need explicit migration of their connector IDs, versions and dependencies.
 
 ## ✨ Features
 
@@ -77,15 +78,22 @@ This project builds **9 distinct connector packages** from one unified codebase:
 ## 🔧 Build
 
 ### Requirements
-- **Java:** 11+
-- **Maven:** 3.6+ (wrapper included)
-- **Target Bonita:** 7.14.0
+- **Java:** 17
+- **Maven:** repository wrapper
+- **Runtime:** KireiBPM 2024.2a and PostgreSQL, via Docker for integration tests
+- **Dependencies:** Kirei engine 10.1.0 artifacts must be available to Maven
 
 #### Clone or fork this repository
-`git clone https://github.com/bonitasoft/bonita-connector-rest.git`
+`git clone https://github.com/kireibpm/kireibpm-connector-rest.git`
 
 #### Build all connectors (runs unit + integration tests)
-`./mvnw`
+`./mvnw verify`
+
+Tests use isolated Docker containers and a local WireMock server. With Docker
+29 and Testcontainers 1.19.6, use `./mvnw -Dapi.version=1.44 verify`: the
+default Docker API version selected by that Testcontainers version is too old.
+The file connector tests do not currently upload a document, and the standalone
+OAuth connector is not covered by an integration test.
 
 #### Clean build and package (with tests)
 `./mvnw clean verify`
@@ -152,12 +160,8 @@ Always increment implementation version (via project version) for:
 
 ## Release
 
-In order to create a new release:
-- On the release branch, make sure to update the pom version (remove the -SNAPSHOT)
-- Run the [release](https://github.com/bonitasoft/bonita-connector-rest/actions/workflows/release.yml) action, set the version to release as parameter. The release will be published to [Maven Central](https://central.sonatype.com/artifact/org.bonitasoft.connectors/bonita-connector-uipath).
-- Update the `master` branch with the next SNAPSHOT version.
-
-Once this is done, update the [Bonita marketplace repository](https://github.com/bonitasoft/bonita-marketplace) with the new version of the connector.
+Follow the KireiBPM release policy. Do not publish snapshot or release artifacts
+without approval.
 
 ## Contributing
 

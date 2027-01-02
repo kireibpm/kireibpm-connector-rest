@@ -12,7 +12,7 @@
             <outputDirectory/>
             <directory>target/classes</directory>
             <includes>
-                <include>rest-file-post.impl</include>
+                <include>kireibpm-rest-file-post.impl</include>
                 <include>classpath</include>
             </includes>
         </fileSet>

@@ -111,7 +111,7 @@ def call_bonita_connector(auth_code):
     mvn_cmd = [
         './mvnw',
         'exec:java',
-        f'-Dexec.mainClass=org.bonitasoft.connectors.rest.Oauth2ConnectorRunner',
+        f'-Dexec.mainClass=org.kireibpm.connectors.rest.Oauth2ConnectorRunner',
         '-Dexec.classpathScope=test',
         f'-Dexec.args={TOKEN_ENDPOINT} {CLIENT_ID} {CLIENT_SECRET} {auth_code} {REDIRECT_URI}'
     ]

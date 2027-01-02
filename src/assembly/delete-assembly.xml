@@ -12,7 +12,7 @@
             <outputDirectory/>
             <directory>target/classes</directory>
             <includes>
-                <include>rest-delete.impl</include>
+                <include>kireibpm-rest-delete.impl</include>
                 <include>classpath</include>
             </includes>
         </fileSet>

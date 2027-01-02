@@ -5,7 +5,7 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
-	<groupId>org.bonitasoft.connectors</groupId>
+	<groupId>org.kireibpm.connectors</groupId>
 	<artifactId>bonita-connector-rest</artifactId>
 	<version>1.5.1-SNAPSHOT</version>
 
@@ -32,80 +32,80 @@
 
 	<properties>
 		<!-- Maven -->
-		<java.version>11</java.version>
+		<java.version>17</java.version>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<maven.build.timestamp.format>yyyy.MM.dd-hh.mm</maven.build.timestamp.format>
 
 		<!--Head Connector -->
-		<head.def.id>rest-head</head.def.id>
+		<head.def.id>kireibpm-rest-head</head.def.id>
 		<head.def.version>1.2.0</head.def.version>
 		<head.impl.id>${head.def.id}-impl</head.impl.id>
 		<head.impl.version>${project.version}</head.impl.version>
-		<head.main-class>org.bonitasoft.connectors.rest.HeadConnectorImpl</head.main-class>
+		<head.main-class>org.kireibpm.connectors.rest.HeadConnectorImpl</head.main-class>
 
 		<!--Get Connector -->
-		<get.def.id>rest-get</get.def.id>
+		<get.def.id>kireibpm-rest-get</get.def.id>
 		<get.def.version>1.4.0</get.def.version>
 		<get.impl.id>${get.def.id}-impl</get.impl.id>
 		<get.impl.version>${project.version}</get.impl.version>
-		<get.main-class>org.bonitasoft.connectors.rest.GetConnectorImpl</get.main-class>
+		<get.main-class>org.kireibpm.connectors.rest.GetConnectorImpl</get.main-class>
 
 		<!--Post Connector -->
-		<post.def.id>rest-post</post.def.id>
+		<post.def.id>kireibpm-rest-post</post.def.id>
 		<post.def.version>1.5.0</post.def.version>
 		<post.impl.id>${post.def.id}-impl</post.impl.id>
 		<post.impl.version>${project.version}</post.impl.version>
-		<post.main-class>org.bonitasoft.connectors.rest.PostConnectorImpl</post.main-class>
+		<post.main-class>org.kireibpm.connectors.rest.PostConnectorImpl</post.main-class>
 
 		<!--File Post Connector -->
-		<file-post.def.id>rest-file-post</file-post.def.id>
+		<file-post.def.id>kireibpm-rest-file-post</file-post.def.id>
 		<file-post.def.version>1.2.0</file-post.def.version>
 		<file-post.impl.id>${file-post.def.id}-impl</file-post.impl.id>
 		<file-post.impl.version>${project.version}</file-post.impl.version>
-		<file-post.main-class>org.bonitasoft.connectors.rest.PostConnectorImpl</file-post.main-class>
+		<file-post.main-class>org.kireibpm.connectors.rest.PostConnectorImpl</file-post.main-class>
 
 		<!--Put Connector -->
-		<put.def.id>rest-put</put.def.id>
+		<put.def.id>kireibpm-rest-put</put.def.id>
 		<put.def.version>1.5.0</put.def.version>
 		<put.impl.id>${put.def.id}-impl</put.impl.id>
 		<put.impl.version>${project.version}</put.impl.version>
-		<put.main-class>org.bonitasoft.connectors.rest.PutConnectorImpl</put.main-class>
+		<put.main-class>org.kireibpm.connectors.rest.PutConnectorImpl</put.main-class>
 
 		<!--File Put Connector -->
-		<file-put.def.id>rest-file-put</file-put.def.id>
+		<file-put.def.id>kireibpm-rest-file-put</file-put.def.id>
 		<file-put.def.version>1.2.0</file-put.def.version>
 		<file-put.impl.id>${file-put.def.id}-impl</file-put.impl.id>
 		<file-put.impl.version>${project.version}</file-put.impl.version>
-		<file-put.main-class>org.bonitasoft.connectors.rest.PutConnectorImpl</file-put.main-class>
+		<file-put.main-class>org.kireibpm.connectors.rest.PutConnectorImpl</file-put.main-class>
 
 		<!--Patch Connector -->
-		<patch.def.id>rest-patch</patch.def.id>
+		<patch.def.id>kireibpm-rest-patch</patch.def.id>
 		<patch.def.version>1.1.0</patch.def.version>
 		<patch.impl.id>${patch.def.id}-impl</patch.impl.id>
 		<patch.impl.version>${project.version}</patch.impl.version>
-		<patch.main-class>org.bonitasoft.connectors.rest.PatchConnectorImpl</patch.main-class>
+		<patch.main-class>org.kireibpm.connectors.rest.PatchConnectorImpl</patch.main-class>
 
 		<!--Delete Connector -->
-		<delete.def.id>rest-delete</delete.def.id>
+		<delete.def.id>kireibpm-rest-delete</delete.def.id>
 		<delete.def.version>1.4.0</delete.def.version>
 		<delete.impl.id>${delete.def.id}-impl</delete.impl.id>
 		<delete.impl.version>${project.version}</delete.impl.version>
-		<delete.main-class>org.bonitasoft.connectors.rest.DeleteConnectorImpl</delete.main-class>
+		<delete.main-class>org.kireibpm.connectors.rest.DeleteConnectorImpl</delete.main-class>
 
 		<!--OAuth Connector -->
-		<oauth.def.id>oauth-auth</oauth.def.id>
+		<oauth.def.id>kireibpm-oauth-auth</oauth.def.id>
 		<oauth.def.version>1.0.0</oauth.def.version>
 		<oauth.impl.id>${oauth.def.id}-impl</oauth.impl.id>
 		<oauth.impl.version>${project.version}</oauth.impl.version>
-		<oauth.main-class>org.bonitasoft.connectors.rest.Oauth2ConnectorImpl</oauth.main-class>
+		<oauth.main-class>org.kireibpm.connectors.rest.Oauth2ConnectorImpl</oauth.main-class>
 
 		<!-- Connector dependencies -->
 		<commons-logging.version>1.2</commons-logging.version>
 		<commons-codec.version>1.16.0</commons-codec.version>
 
 		<!-- Bonita -->
-		<bonita.engine.version>7.14.0</bonita.engine.version>
+		<bonita.engine.version>10.1.0</bonita.engine.version>
 
 		<!-- Test -->
 		<mockito.version>1.10.19</mockito.version>
@@ -143,7 +143,7 @@
 	<dependencyManagement>
 		<dependencies>
 			<dependency>
-				<groupId>org.bonitasoft.runtime</groupId>
+				<groupId>org.kireibpm.runtime</groupId>
 				<artifactId>bonita-runtime-bom</artifactId>
 				<version>${bonita.engine.version}</version>
 				<type>pom</type>
@@ -164,12 +164,20 @@
 		<!-- Bonita -->
 		<dependency>
 			<artifactId>bonita-common</artifactId>
-			<groupId>org.bonitasoft.engine</groupId>
+			<groupId>org.kireibpm.engine</groupId>
+			<version>${bonita.engine.version}</version>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
 			<artifactId>bonita-server</artifactId>
-			<groupId>org.bonitasoft.engine</groupId>
+			<groupId>org.kireibpm.engine</groupId>
+			<version>${bonita.engine.version}</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.kireibpm.engine</groupId>
+			<artifactId>bonita-process-definition-model</artifactId>
+			<version>1.0.0</version>
 			<scope>provided</scope>
 		</dependency>
 
@@ -422,26 +430,10 @@
 				<artifactId>maven-failsafe-plugin</artifactId>
 				<executions>
 					<execution>
-						<id>integration-tests-7.13</id>
+						<id>integration-tests-kirei</id>
 						<goals>
 							<goal>integration-test</goal>
 						</goals>
-						<configuration>
-							<systemProperties>
-								<bonita.version>7.13.0</bonita.version>
-							</systemProperties>
-						</configuration>
-					</execution>
-					<execution>
-						<id>integration-tests-7.14</id>
-						<goals>
-							<goal>integration-test</goal>
-						</goals>
-						<configuration>
-							<systemProperties>
-								<bonita.version>7.14.0</bonita.version>
-							</systemProperties>
-						</configuration>
 					</execution>
 					<execution>
 						<goals>
